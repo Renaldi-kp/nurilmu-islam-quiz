@@ -3,158 +3,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NurIlmu — Belajar Agama Islam & Kuis Interaktif</title>
+  <title>NurIlmu — Belajar Agama Islam, Ngaji & Kuis Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8f6;
+      --bg: #f4f7f6;
       --surface: #ffffff;
-      --surface-alt: #eef4ef;
-      --text: #13221a;
-      --muted: #53685c;
+      --surface-alt: #eef3f1;
+      --text: #12211a;
+      --muted: #52675d;
       --primary: #0f766e;
       --primary-dark: #115e59;
       --accent: #c59b27;
-      --border: #d7e3da;
+      --border: #d6e0dc;
       --ok: #15803d;
       --bad: #b91c1c;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     body.dark {
-      --bg: #0c1512;
-      --surface: #13211c;
-      --surface-alt: #1a2c25;
-      --text: #e8f1ec;
-      --muted: #9fb3a8;
-      --primary: #2dd4bf;
-      --primary-dark: #14b8a6;
+      --bg: #0b1210;
+      --surface: #131d1a;
+      --surface-alt: #1b2824;
+      --text: #e8f1ed;
+      --muted: #9db0a8;
+      --primary: #14b8a6;
+      --primary-dark: #0d9488;
       --accent: #eab308;
-      --border: #253b32;
+      --border: #283a34;
+      --ok: #4ade80;
+      --bad: #f87171;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.55;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px;
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
     }
-    .brand h1 { margin: 0; font-size: 1.25rem; color: var(--primary); }
-    .brand small { color: var(--muted); }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, select, input {
-      font: inherit; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-alt); color: var(--text); padding: 8px 12px;
-    }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    body.dark button.primary { color: #071412; }
-    nav { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
-    nav button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    body.dark nav button.active { color: #071412; }
-    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .stat-val { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
-    .arabic { font-family: "Amiri", serif; font-size: 1.7rem; text-align: right; line-height: 2; direction: rtl; }
-    .badge { display: inline-block; font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-alt); color: var(--primary); font-weight: 600; }
-    .opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px; }
-    .opt.ok { border-color: var(--ok); background: rgba(21, 128, 61, 0.12); }
-    .opt.bad { border-color: var(--bad); background: rgba(185, 28, 28, 0.12); }
-    .prayer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
-    .prayer-box { background: var(--surface-alt); border-radius: 12px; padding: 10px; text-align: center; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    .brand p { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input, select, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.06s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .status-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-ok { color: var(--ok); font-weight: 600; }
+    .status-err { color: var(--bad); font-weight: 600; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .stat-label { color: var(--muted); font-size: 0.82rem; }
+    .stat-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .progress-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .arabic-hero {
+      font-family: "Amiri", serif;
+      font-size: 2.1rem;
+      line-height: 2.1;
+      text-align: right;
+      direction: rtl;
+      margin: 8px 0 10px;
+    }
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+    .opts { display: grid; gap: 8px; margin-top: 12px; }
+    .opt-btn { text-align: left; width: 100%; }
+    .opt-btn.correct { border-color: var(--ok); background: rgba(21, 128, 61, 0.12); }
+    .opt-btn.wrong { border-color: var(--bad); background: rgba(185, 28, 28, 0.12); }
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .prayer-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .prayer-time { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .ayah-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .ayah-card.playing {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.2);
+    }
+    .ayah-arabic {
+      font-family: "Amiri", serif;
+      direction: rtl;
+      text-align: right;
+      line-height: 2.15;
+      margin: 8px 0;
+    }
+    .ayah-id { color: var(--muted); font-size: 0.94rem; margin-top: 6px; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .hidden { display: none; }
-    .status { font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 600px) {
+      .arabic-hero { font-size: 1.7rem; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>NurIlmu</h1>
-        <small>Belajar Agama Islam & Kuis Interaktif Gratis</small>
+    <div class="card">
+      <div class="header">
+        <div class="brand">
+          <h1>NurIlmu</h1>
+          <p>Belajar Agama Islam, Ngaji Al-Qur'an & Kuis Interaktif</p>
+        </div>
+        <div class="controls">
+          <input id="userCodeInput" type="text" value="renaldi" placeholder="Kode pengguna" style="width:140px" />
+          <button id="syncBtn" class="btn-primary">Sync Cloud</button>
+          <button id="themeBtn">Mode Gelap</button>
+        </div>
       </div>
-      <div class="controls">
-        <input id="userCodeInput" placeholder="Kode user (mis. renaldi)" style="width:150px" />
-        <button id="syncBtn" class="primary">Sync Cloud</button>
-        <button id="themeBtn">Mode Gelap</button>
+      <div class="status-bar">
+        <span id="statusText">Memuat...</span>
+        <span id="bookmarkBadge" class="muted">Terakhir ngaji: -</span>
       </div>
-    </header>
+    </div>
 
-    <p class="status" id="syncStatus">Status: Menyiapkan koneksi...</p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="home">Beranda</button>
+      <button class="tab" data-tab="quran">Al-Qur'an (Ngaji)</button>
+      <button class="tab" data-tab="learn">Materi</button>
+      <button class="tab" data-tab="quiz">Kuis Interaktif</button>
+      <button class="tab" data-tab="prayer">Jadwal Shalat & Audio</button>
+    </div>
 
-    <nav>
-      <button data-tab="home" class="active">Beranda</button>
-      <button data-tab="modules">Materi</button>
-      <button data-tab="quiz">Kuis Interaktif</button>
-      <button data-tab="prayer">Jadwal Shalat & Audio</button>
-    </nav>
-
-    <section id="tab-home">
-      <div class="grid">
-        <div class="card"><div class="status">Total XP</div><div class="stat-val" id="statXp">0</div></div>
-        <div class="card"><div class="status">Streak Harian</div><div class="stat-val" id="statStreak">1 hari</div></div>
-        <div class="card"><div class="status">Materi Selesai</div><div class="stat-val" id="statDone">0 / 4</div></div>
-        <div class="card"><div class="status">Riwayat Kuis</div><div class="stat-val" id="statQuizCount">0</div></div>
+    <!-- BERANDA -->
+    <section id="tab-home" class="card">
+      <div class="grid-4">
+        <div class="list-item" style="margin:0">
+          <div class="stat-label">Total XP</div>
+          <div id="statXp" class="stat-val">0</div>
+        </div>
+        <div class="list-item" style="margin:0">
+          <div class="stat-label">Streak Harian</div>
+          <div id="statStreak" class="stat-val">1 hari</div>
+        </div>
+        <div class="list-item" style="margin:0">
+          <div class="stat-label">Materi Selesai</div>
+          <div id="statModules" class="stat-val">0 / 4</div>
+        </div>
+        <div class="list-item" style="margin:0">
+          <div class="stat-label">Riwayat Kuis</div>
+          <div id="statQuiz" class="stat-val">0</div>
+        </div>
       </div>
-      <div class="card">
-        <span class="badge">Mutiara Hari Ini</span>
-        <p class="arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
-        <p><strong>Latin:</strong> <em>Inna ma'al-'usri yusraa</em></p>
-        <p><strong>Artinya:</strong> "Sesungguhnya bersama kesulitan ada kemudahan." (QS. Al-Insyirah: 6)</p>
+      <div class="progress-track"><div id="moduleProgressBar" class="progress-fill"></div></div>
+
+      <div class="list-item" style="margin-top:16px">
+        <div class="row-between">
+          <span class="badge">Mutiara Hari Ini</span>
+          <button id="resumeQuranBtn" class="hidden">Lanjut Ngaji</button>
+        </div>
+        <div class="arabic-hero">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+        <div><strong>Latin:</strong> <em>Inna ma'al-'usri yusraa</em></div>
+        <div class="muted"><strong>Artinya:</strong> "Sesungguhnya bersama kesulitan ada kemudahan." (QS. Al-Insyirah: 6)</div>
       </div>
     </section>
 
-    <section id="tab-modules" class="hidden">
+    <!-- AL-QUR'AN (NGAJI) -->
+    <section id="tab-quran" class="card hidden">
+      <div class="row-between" style="margin-bottom:12px">
+        <div>
+          <h2 style="margin:0">Al-Qur'an & Mode Ngaji</h2>
+          <div class="muted">Sumber teks & audio murattal: AlQuran.cloud (Alafasy)</div>
+        </div>
+        <div class="controls">
+          <label class="muted">Ukuran Arab:</label>
+          <select id="arabicSizeSelect">
+            <option value="2rem">Sedang</option>
+            <option value="2.45rem" selected>Besar</option>
+            <option value="2.95rem">Sangat Besar</option>
+          </select>
+          <label class="controls muted" style="gap:4px">
+            <input id="showTranslationChk" type="checkbox" checked /> Terjemahan
+          </label>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-bottom:14px">
+        <input id="surahSearchInput" type="text" placeholder="Cari surat (cth: Yasin, Kahfi, 18)..." style="flex:1; min-width:200px" />
+        <select id="surahSelect" style="flex:2; min-width:240px"></select>
+        <button id="playSurahBtn" class="btn-primary">Putar Surat</button>
+        <button id="stopAudioBtn">Stop</button>
+      </div>
+
+      <div id="surahMeta" class="list-item muted">Memuat daftar surat...</div>
+      <div id="quranVerses"></div>
+      <audio id="quranAudio" preload="none"></audio>
+    </section>
+
+    <!-- MATERI -->
+    <section id="tab-learn" class="card hidden">
+      <h2 style="margin-top:0">Materi Pembelajaran</h2>
       <div id="modulesList"></div>
     </section>
 
-    <section id="tab-quiz" class="hidden">
-      <div class="card">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-          <select id="quizCategory">
-            <option value="all">Semua Kategori</option>
-            <option value="Aqidah">Aqidah</option>
-            <option value="Fiqih">Fiqih</option>
-            <option value="Akhlak">Akhlak</option>
-            <option value="Tajwid">Tajwid</option>
-          </select>
-          <button id="startQuizBtn" class="primary">Mulai Kuis</button>
-        </div>
-        <div id="quizArea"><p class="status">Pilih kategori lalu klik <strong>Mulai Kuis</strong>.</p></div>
+    <!-- KUIS -->
+    <section id="tab-quiz" class="card hidden">
+      <div class="row-between">
+        <h2 style="margin:0">Kuis Interaktif</h2>
+        <span id="quizScoreBadge" class="badge">Skor sesi: 0</span>
       </div>
-      <div class="card">
-        <h3>Riwayat Kuis Terakhir</h3>
-        <div id="historyList"><p class="status">Belum ada riwayat.</p></div>
-      </div>
+      <div id="quizBox" style="margin-top:12px"></div>
     </section>
 
-    <section id="tab-prayer" class="hidden">
-      <div class="card">
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
-          <select id="citySelect">
-            <option value="Jakarta">Jakarta</option>
-            <option value="Bandung">Bandung</option>
-            <option value="Surabaya">Surabaya</option>
-            <option value="Yogyakarta">Yogyakarta</option>
-            <option value="Medan">Medan</option>
-            <option value="Makassar">Makassar</option>
-          </select>
-          <button id="loadPrayerBtn" class="primary">Muat Jadwal</button>
-        </div>
-        <div class="prayer-grid" id="prayerGrid"><p class="status">Memuat jadwal shalat...</p></div>
+    <!-- JADWAL SHALAT & AUDIO -->
+    <section id="tab-prayer" class="card hidden">
+      <h2 style="margin-top:0">Jadwal Shalat & Audio Pendek</h2>
+      <div class="controls">
+        <select id="citySelect">
+          <option value="Jakarta|Indonesia">Jakarta</option>
+          <option value="Bandung|Indonesia">Bandung</option>
+          <option value="Surabaya|Indonesia">Surabaya</option>
+          <option value="Yogyakarta|Indonesia">Yogyakarta</option>
+          <option value="Medan|Indonesia">Medan</option>
+          <option value="Makassar|Indonesia">Makassar</option>
+        </select>
+        <button id="loadPrayerBtn" class="btn-primary">Muat Jadwal</button>
       </div>
-      <div class="card">
-        <h3>Audio Bacaan & Dzikir Pendek</h3>
-        <p class="status">QS. Al-Ikhlas (via API AlQuran.cloud)</p>
-        <audio id="audioPlayer" controls preload="none" style="width:100%" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/6225.mp3"></audio>
+      <div id="prayerGrid" class="prayer-grid"></div>
+
+      <div class="list-item" style="margin-top:18px">
+        <h3 style="margin:0 0 4px">Audio Bacaan & Dzikir Pendek</h3>
+        <div class="muted" style="margin-bottom:10px">QS. Al-Ikhlas (via API AlQuran.cloud)</div>
+        <audio id="shortAudio" controls preload="none" style="width:100%" src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/112.mp3"></audio>
       </div>
     </section>
   </div>
@@ -163,7 +348,8 @@
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     const SUPABASE_URL = "https://fxpcopoiqiowbsfchaap.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_qQiSUuMBC9x1FpDiNx_BLw_B51_YzWY"; // Ganti dengan Publishable key lengkap kamu
+    // Ganti dengan Publishable key / anon key lengkap kamu
+    const SUPABASE_KEY = "sb_publishable_qQiSUuMBC9x1FpDiNx_BLw_B51_YzWY";
 
     const MODULES = [
       { id: "m1", cat: "Aqidah", title: "Rukun Iman & Makna Tauhid", summary: "Mengenal enam pilar keimanan dan mengesakan Allah dalam ibadah." },
@@ -174,190 +360,510 @@
 
     const QUESTIONS = [
       { cat: "Aqidah", q: "Rukun Iman yang ke-4 adalah iman kepada...", opts: ["Malaikat", "Rasul", "Hari Akhir", "Qadha & Qadar"], ans: 1, exp: "Urutan Rukun Iman: Allah, Malaikat, Kitab, Rasul, Hari Akhir, Qadha & Qadar." },
-      { cat: "Fiqih", q: "Membasuh kedua tangan hingga siku saat wudhu termasuk...", opts: ["Sunnah", "Rukun/Fardhu", "Makruh", "Mubah"], ans: 1, exp: "Membasuh wajah, tangan hingga siku, mengusap kepala, dan membasuh kaki termasuk fardhu wudhu." },
+      { cat: "Fiqih", q: "Membasuh kedua tangan hingga siku saat wudhu termasuk...", opts: ["Sunnah", "Rukun/Fardhu", "Makruh", "Mubah"], ans: 1, exp: "Membasuh wajah, tangan hingga siku, mengusap kepala, dan membasuh kaki adalah rukun wudhu." },
       { cat: "Akhlak", q: "Sikap utama yang harus dijaga saat menuntut ilmu adalah...", opts: ["Riya", "Ikhlas karena Allah", "Berdebat keras", "Menyembunyikan faedah"], ans: 1, exp: "Keikhlasan niat menjadi fondasi utama keberkahan ilmu." },
-      { cat: "Tajwid", q: "Hukum bacaan apabila nun sukun bertemu huruf ba (ب) disebut...", opts: ["Idzhar", "Iqlab", "Idgham Bighunnah", "Ikhfa"], ans: 1, exp: "Iqlab mengubah suara nun sukun/tanwin menjadi mim yang samar saat bertemu ba." }
+      { cat: "Tajwid", q: "Hukum bacaan apabila nun sukun bertemu huruf ba (ب) disebut...", opts: ["Idzhar", "Iqlab", "Idgham Bighunnah", "Ikhfa"], ans: 1, exp: "Iqlab mengubah suara nun sukun/tanwin menjadi mim yang samar." }
     ];
 
-    const supabase = SUPABASE_KEY.includes("...") ? null : createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabase = (!SUPABASE_KEY || SUPABASE_KEY.includes("..."))
+      ? null
+      : createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const state = {
-      userCode: localStorage.getItem("nurilmu_user") || "renaldi",
-      xp: Number(localStorage.getItem("nurilmu_xp") || 0),
-      streak: Number(localStorage.getItem("nurilmu_streak") || 1),
-      completed: JSON.parse(localStorage.getItem("nurilmu_done") || "[]"),
-      history: JSON.parse(localStorage.getItem("nurilmu_hist") || "[]")
-    };
+    const STORAGE_PREFIX = "nurilmu_state_v2_";
+    let currentUser = "renaldi";
+    let state = loadLocalState(currentUser);
+    let surahs = [];
+    let currentSurahVerses = [];
+    let autoPlayQueue = false;
+    let currentPlayingAyah = null;
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
 
-    const $ = (id) => document.getElementById(id);
-    $("userCodeInput").value = state.userCode;
+    const el = (id) => document.getElementById(id);
 
-    function saveLocal() {
-      localStorage.setItem("nurilmu_user", state.userCode);
-      localStorage.setItem("nurilmu_xp", String(state.xp));
-      localStorage.setItem("nurilmu_streak", String(state.streak));
-      localStorage.setItem("nurilmu_done", JSON.stringify(state.completed));
-      localStorage.setItem("nurilmu_hist", JSON.stringify(state.history));
+    function defaultState(user) {
+      return {
+        user_code: user,
+        xp: 0,
+        streak: 1,
+        completed_modules: [],
+        quiz_count: 0,
+        last_surah: 1,
+        last_ayah: 1,
+        last_surah_name: "Al-Fatihah"
+      };
+    }
+
+    function loadLocalState(user) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + user);
+        if (!raw) return defaultState(user);
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(user),
+          ...parsed,
+          completed_modules: Array.isArray(parsed.completed_modules) ? [...new Set(parsed.completed_modules)] : []
+        };
+      } catch {
+        return defaultState(user);
+      }
+    }
+
+    function saveLocalState() {
+      state.completed_modules = [...new Set(state.completed_modules)];
+      localStorage.setItem(STORAGE_PREFIX + currentUser, JSON.stringify(state));
+    }
+
+    function setStatus(msg, type = "normal") {
+      const s = el("statusText");
+      s.textContent = msg;
+      s.className = type === "ok" ? "status-ok" : type === "err" ? "status-err" : "";
     }
 
     function renderStats() {
-      $("statXp").textContent = state.xp;
-      $("statStreak").textContent = `${state.streak} hari`;
-      $("statDone").textContent = `${state.completed.length} / ${MODULES.length}`;
-      $("statQuizCount").textContent = state.history.length;
+      el("statXp").textContent = state.xp;
+      el("statStreak").textContent = `${state.streak} hari`;
+      const done = state.completed_modules.length;
+      el("statModules").textContent = `${done} / ${MODULES.length}`;
+      el("statQuiz").textContent = state.quiz_count;
+      el("moduleProgressBar").style.width = `${Math.round((done / MODULES.length) * 100)}%`;
 
-      $("historyList").innerHTML = state.history.length
-        ? state.history.slice(0, 8).map((h) => `<p>• <strong>${h.category}</strong> — Skor ${h.score}/${h.total_questions}</p>`).join("")
-        : '<p class="status">Belum ada riwayat.</p>';
+      el("bookmarkBadge").textContent = `Terakhir ngaji: QS. ${state.last_surah_name} (${state.last_surah}:${state.last_ayah})`;
+      const resumeBtn = el("resumeQuranBtn");
+      resumeBtn.classList.remove("hidden");
+      resumeBtn.textContent = `Lanjut Ngaji (${state.last_surah}:${state.last_ayah})`;
     }
 
     function renderModules() {
-      $("modulesList").innerHTML = MODULES.map((m) => {
-        const done = state.completed.includes(m.id);
-        return `<div class="card">
-          <span class="badge">${m.cat}</span>
-          <h3>${m.title}</h3>
-          <p>${m.summary}</p>
-          <button class="${done ? "" : "primary"}" onclick="window.toggleModule('${m.id}')">${done ? "Selesai ✓" : "Tandai Selesai (+25 XP)"}</button>
-        </div>`;
-      }).join("");
-    }
-
-    window.toggleModule = async (id) => {
-      if (!state.completed.includes(id)) {
-        state.completed.push(id);
-        state.xp += 25;
-        saveLocal();
-        renderModules();
-        renderStats();
-        await syncToCloud();
-      }
-    };
-
-    async function syncToCloud() {
-      state.userCode = ($("userCodeInput").value || "renaldi").trim();
-      saveLocal();
-      if (!supabase) {
-        $("syncStatus").textContent = "Status: Mode lokal (ganti SUPABASE_KEY lengkap untuk sync cloud).";
-        return;
-      }
-      const { error } = await supabase.from("user_progress").upsert({
-        user_code: state.userCode,
-        xp: state.xp,
-        streak: state.streak,
-        completed_modules: state.completed,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "user_code" });
-
-      $("syncStatus").textContent = error
-        ? `Status: Gagal sync (${error.message})`
-        : `Status: Tersinkron ke Supabase untuk "${state.userCode}".`;
-    }
-
-    async function loadFromCloud() {
-      if (!supabase) {
-        $("syncStatus").textContent = "Status: Mode lokal aktif (belum pakai Publishable key lengkap).";
-        return;
-      }
-      const { data: prog } = await supabase.from("user_progress").select("*").eq("user_code", state.userCode).maybeSingle();
-      if (prog) {
-        state.xp = prog.xp ?? state.xp;
-        state.streak = prog.streak ?? state.streak;
-        state.completed = prog.completed_modules ?? state.completed;
-      }
-      const { data: hist } = await supabase.from("quiz_history").select("*").eq("user_code", state.userCode).order("created_at", { ascending: false }).limit(10);
-      if (hist?.length) state.history = hist;
-      saveLocal();
-      renderStats();
-      renderModules();
-      $("syncStatus").textContent = `Status: Terhubung ke Supabase (${state.userCode}).`;
-    }
-
-    let quizSet = [], qIdx = 0, score = 0;
-
-    function startQuiz() {
-      const cat = $("quizCategory").value;
-      quizSet = cat === "all" ? [...QUESTIONS] : QUESTIONS.filter((q) => q.cat === cat);
-      qIdx = 0;
-      score = 0;
-      renderQuestion();
-    }
-
-    function renderQuestion() {
-      if (qIdx >= quizSet.length) {
-        const entry = {
-          user_code: state.userCode,
-          category: $("quizCategory").value,
-          difficulty: "dasar",
-          score,
-          total_questions: quizSet.length
-        };
-        state.history.unshift(entry);
-        state.xp += score * 10;
-        saveLocal();
-        renderStats();
-        if (supabase) supabase.from("quiz_history").insert(entry).then(() => {});
-        $("quizArea").innerHTML = `<h3>Kuis Selesai!</h3><p>Skor kamu: <strong>${score} / ${quizSet.length}</strong> (+${score * 10} XP)</p>`;
-        return;
-      }
-      const item = quizSet[qIdx];
-      $("quizArea").innerHTML = `
-        <span class="badge">${item.cat} · Soal ${qIdx + 1}/${quizSet.length}</span>
-        <h3>${item.q}</h3>
-        ${item.opts.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join("")}
-        <div id="qFeedback" style="margin-top:10px;"></div>
-      `;
-      document.querySelectorAll(".opt").forEach((btn) => {
-        btn.onclick = () => {
-          const picked = Number(btn.dataset.i);
-          const isOk = picked === item.ans;
-          if (isOk) score++;
-          document.querySelectorAll(".opt").forEach((b, idx) => {
-            b.disabled = true;
-            if (idx === item.ans) b.classList.add("ok");
-            else if (idx === picked) b.classList.add("bad");
-          });
-          $("qFeedback").innerHTML = `<p>${isOk ? "Benar!" : "Kurang tepat."} ${item.exp}</p><button class="primary" id="nextQ">Lanjut</button>`;
-          $("nextQ").onclick = () => { qIdx++; renderQuestion(); };
-        };
+      const box = el("modulesList");
+      box.innerHTML = "";
+      MODULES.forEach((m) => {
+        const done = state.completed_modules.includes(m.id);
+        const div = document.createElement("div");
+        div.className = "list-item";
+        div.innerHTML = `
+          <div class="row-between">
+            <div>
+              <span class="badge">${m.cat}</span>
+              <h3 style="margin:6px 0 4px">${m.title}</h3>
+              <div class="muted">${m.summary}</div>
+            </div>
+            <button class="${done ? "" : "btn-primary"}" ${done ? "disabled" : ""}>
+              ${done ? "Selesai ✓" : "Tandai Selesai (+25 XP)"}
+            </button>
+          </div>
+        `;
+        const btn = div.querySelector("button");
+        btn.addEventListener("click", async () => {
+          if (state.completed_modules.includes(m.id)) return;
+          state.completed_modules.push(m.id);
+          state.xp += 25;
+          saveLocalState();
+          renderStats();
+          renderModules();
+          await syncToCloud(true);
+        });
+        box.appendChild(div);
       });
     }
 
-    async function loadPrayer() {
-      const city = $("citySelect").value;
-      $("prayerGrid").innerHTML = '<p class="status">Memuat...</p>';
+    function renderQuiz() {
+      const box = el("quizBox");
+      el("quizScoreBadge").textContent = `Skor sesi: ${quizScore}`;
+      if (quizIndex >= QUESTIONS.length) {
+        box.innerHTML = `
+          <div class="list-item">
+            <h3 style="margin-top:0">Kuis Selesai!</h3>
+            <p>Skor akhir kamu: <strong>${quizScore} / ${QUESTIONS.length}</strong></p>
+            <button id="restartQuizBtn" class="btn-primary">Ulangi Kuis</button>
+          </div>
+        `;
+        el("restartQuizBtn").addEventListener("click", () => {
+          quizIndex = 0;
+          quizScore = 0;
+          quizAnswered = false;
+          renderQuiz();
+        });
+        return;
+      }
+
+      const item = QUESTIONS[quizIndex];
+      quizAnswered = false;
+      box.innerHTML = `
+        <div class="list-item">
+          <span class="badge">${item.cat} • Soal ${quizIndex + 1}/${QUESTIONS.length}</span>
+          <h3 style="margin:10px 0">${item.q}</h3>
+          <div class="opts" id="optsBox"></div>
+          <div id="expBox" class="muted" style="margin-top:10px"></div>
+          <div class="row-between" style="margin-top:14px">
+            <span class="muted">Jawaban benar: +15 XP</span>
+            <button id="nextQuizBtn" class="btn-primary" disabled>Soal Berikutnya</button>
+          </div>
+        </div>
+      `;
+
+      const optsBox = el("optsBox");
+      item.opts.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", async () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          state.quiz_count += 1;
+
+          const allBtns = [...optsBox.querySelectorAll("button")];
+          allBtns[item.ans].classList.add("correct");
+          if (idx === item.ans) {
+            quizScore += 1;
+            state.xp += 15;
+            el("expBox").innerHTML = `<span class="status-ok">Benar!</span> ${item.exp}`;
+          } else {
+            btn.classList.add("wrong");
+            el("expBox").innerHTML = `<span class="status-err">Kurang tepat.</span> ${item.exp}`;
+          }
+
+          saveLocalState();
+          renderStats();
+          el("quizScoreBadge").textContent = `Skor sesi: ${quizScore}`;
+          el("nextQuizBtn").disabled = false;
+          await recordQuizHistory(item.cat, idx === item.ans ? 1 : 0);
+          await syncToCloud(true);
+        });
+        optsBox.appendChild(btn);
+      });
+
+      el("nextQuizBtn").addEventListener("click", () => {
+        quizIndex += 1;
+        renderQuiz();
+      });
+    }
+
+    async function recordQuizHistory(category, score) {
+      if (!supabase) return;
       try {
-        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`);
-        const json = await res.json();
-        const t = json.data.timings;
-        const list = [["Subuh", t.Fajr], ["Dzuhur", t.Dhuhr], ["Ashar", t.Asr], ["Maghrib", t.Maghrib], ["Isya", t.Isha]];
-        $("prayerGrid").innerHTML = list.map(([n, v]) => `<div class="prayer-box"><div class="status">${n}</div><strong>${v}</strong></div>`).join("");
+        await supabase.from("quiz_history").insert({
+          user_code: currentUser,
+          category,
+          score,
+          total_questions: 1
+        });
       } catch {
-        $("prayerGrid").innerHTML = '<p class="status">Gagal memuat jadwal shalat.</p>';
+        // Abaikan jika skema tabel berbeda
       }
     }
 
-    document.querySelectorAll("nav button").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        ["home", "modules", "quiz", "prayer"].forEach((t) => $("tab-" + t).classList.toggle("hidden", t !== target));
-      };
+    async function syncToCloud(silent = false) {
+      currentUser = (el("userCodeInput").value || "renaldi").trim().toLowerCase();
+      el("userCodeInput").value = currentUser;
+      saveLocalState();
+
+      if (!supabase) {
+        setStatus("Mode lokal aktif (SUPABASE_KEY belum diisi).", "normal");
+        return;
+      }
+
+      if (!silent) setStatus("Menyinkronkan ke Supabase...", "normal");
+
+      try {
+        // Coba tarik data remote dulu jika lokal masih kosong
+        const { data: existing, error: selErr } = await supabase
+          .from("user_progress")
+          .select("*")
+          .eq("user_code", currentUser)
+          .maybeSingle();
+
+        if (selErr) throw selErr;
+
+        if (existing && state.xp === 0 && state.completed_modules.length === 0 && state.quiz_count === 0) {
+          state = {
+            ...defaultState(currentUser),
+            xp: existing.xp ?? 0,
+            streak: existing.streak ?? 1,
+            completed_modules: Array.isArray(existing.completed_modules) ? existing.completed_modules : [],
+            quiz_count: existing.quiz_count ?? 0,
+            last_surah: existing.last_surah ?? 1,
+            last_ayah: existing.last_ayah ?? 1,
+            last_surah_name: existing.last_surah_name ?? "Al-Fatihah"
+          };
+          saveLocalState();
+          renderStats();
+          renderModules();
+        } else {
+          const payload = {
+            user_code: currentUser,
+            xp: state.xp,
+            streak: state.streak,
+            completed_modules: state.completed_modules,
+            quiz_count: state.quiz_count,
+            updated_at: new Date().toISOString()
+          };
+          const { error: upErr } = await supabase
+            .from("user_progress")
+            .upsert(payload, { onConflict: "user_code" });
+          if (upErr) throw upErr;
+        }
+
+        setStatus(`Tersinkron ke Supabase untuk "${currentUser}".`, "ok");
+      } catch (err) {
+        setStatus(`Gagal sync (${err.message || "error"}).`, "err");
+      }
+    }
+
+    // --- AL-QUR'AN / NGAJI ---
+    async function loadSurahList() {
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const json = await res.json();
+        if (!json?.data) throw new Error("Respon surat kosong");
+        surahs = json.data;
+        populateSurahSelect(surahs);
+        await loadSurah(state.last_surah || 1, state.last_ayah || 1);
+      } catch {
+        el("surahMeta").innerHTML = `<span class="status-err">Gagal memuat daftar surat. Cek koneksi internet.</span>`;
+      }
+    }
+
+    function populateSurahSelect(list) {
+      const sel = el("surahSelect");
+      sel.innerHTML = "";
+      list.forEach((s) => {
+        const opt = document.createElement("option");
+        opt.value = s.number;
+        opt.textContent = `${s.number}. ${s.englishName} (${s.name}) — ${s.numberOfAyahs} ayat`;
+        sel.appendChild(opt);
+      });
+      if (list.some((s) => s.number === Number(state.last_surah))) {
+        sel.value = String(state.last_surah);
+      }
+    }
+
+    async function loadSurah(surahNumber, highlightAyah = 1) {
+      stopAudio();
+      el("surahMeta").textContent = "Memuat ayat & terjemahan...";
+      el("quranVerses").innerHTML = "";
+      try {
+        const [arRes, idRes] = await Promise.all([
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/ar.alafasy`),
+          fetch(`https://api.alquran.cloud/v1/surah/${surahNumber}/id.indonesian`)
+        ]);
+        const [arJson, idJson] = await Promise.all([arRes.json(), idRes.json()]);
+        const arAyahs = arJson?.data?.ayahs || [];
+        const idAyahs = idJson?.data?.ayahs || [];
+        const info = arJson?.data;
+
+        state.last_surah = Number(surahNumber);
+        state.last_surah_name = info?.englishName || `Surat ${surahNumber}`;
+        state.last_ayah = Number(highlightAyah) || 1;
+        saveLocalState();
+        renderStats();
+
+        el("surahMeta").innerHTML = `
+          <div class="row-between">
+            <div>
+              <strong>QS. ${info.englishName}</strong> (${info.name}) — <em>${info.englishNameTranslation}</em>
+            </div>
+            <span class="badge">${info.revelationType === "Meccan" ? "Makkiyah" : "Madaniyah"} • ${info.numberOfAyahs} Ayat</span>
+          </div>
+        `;
+
+        currentSurahVerses = arAyahs.map((a, i) => ({
+          numberInSurah: a.numberInSurah,
+          arabic: a.text,
+          audio: a.audio,
+          translation: idAyahs[i]?.text || ""
+        }));
+
+        renderVerses(highlightAyah);
+      } catch {
+        el("surahMeta").innerHTML = `<span class="status-err">Gagal memuat isi surat.</span>`;
+      }
+    }
+
+    function renderVerses(highlightAyah = null) {
+      const box = el("quranVerses");
+      const fontSize = el("arabicSizeSelect").value;
+      const showTr = el("showTranslationChk").checked;
+      box.innerHTML = "";
+
+      currentSurahVerses.forEach((v) => {
+        const card = document.createElement("div");
+        card.className = "ayah-card" + (currentPlayingAyah === v.numberInSurah ? " playing" : "");
+        card.id = `ayah-${v.numberInSurah}`;
+        card.innerHTML = `
+          <div class="row-between">
+            <span class="badge">Ayat ${v.numberInSurah}</span>
+            <div class="controls">
+              <button class="play-ayah-btn">Putar Ayat</button>
+              <button class="mark-ayah-btn">Tandai Terakhir</button>
+            </div>
+          </div>
+          <div class="ayah-arabic" style="font-size:${fontSize}">${v.arabic}</div>
+          ${showTr ? `<div class="ayah-id">${v.translation}</div>` : ""}
+        `;
+
+        card.querySelector(".play-ayah-btn").addEventListener("click", () => {
+          autoPlayQueue = false;
+          playAyah(v.numberInSurah);
+        });
+        card.querySelector(".mark-ayah-btn").addEventListener("click", () => {
+          state.last_ayah = v.numberInSurah;
+          saveLocalState();
+          renderStats();
+          setStatus(`Bookmark ngaji disimpan di ${state.last_surah}:${v.numberInSurah}.`, "ok");
+        });
+
+        box.appendChild(card);
+      });
+
+      if (highlightAyah && highlightAyah > 1) {
+        const target = el(`ayah-${highlightAyah}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function playAyah(ayahNum) {
+      const verse = currentSurahVerses.find((v) => v.numberInSurah === ayahNum);
+      if (!verse || !verse.audio) return;
+
+      document.querySelectorAll(".ayah-card.playing").forEach((c) => c.classList.remove("playing"));
+      currentPlayingAyah = ayahNum;
+      state.last_ayah = ayahNum;
+      saveLocalState();
+      renderStats();
+
+      const card = el(`ayah-${ayahNum}`);
+      if (card) {
+        card.classList.add("playing");
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      const audio = el("quranAudio");
+      audio.src = verse.audio;
+      audio.play().catch(() => {
+        setStatus("Audio diblokir browser, klik Putar lagi.", "err");
+      });
+    }
+
+    function stopAudio() {
+      autoPlayQueue = false;
+      const audio = el("quranAudio");
+      audio.pause();
+      audio.currentTime = 0;
+      currentPlayingAyah = null;
+      document.querySelectorAll(".ayah-card.playing").forEach((c) => c.classList.remove("playing"));
+    }
+
+    el("quranAudio").addEventListener("ended", () => {
+      if (!autoPlayQueue || !currentPlayingAyah) return;
+      const next = currentPlayingAyah + 1;
+      if (next <= currentSurahVerses.length) {
+        playAyah(next);
+      } else {
+        stopAudio();
+      }
     });
 
-    $("themeBtn").onclick = () => {
-      document.body.classList.toggle("dark");
-      $("themeBtn").textContent = document.body.classList.contains("dark") ? "Mode Terang" : "Mode Gelap";
-    };
-    $("syncBtn").onclick = syncToCloud;
-    $("startQuizBtn").onclick = startQuiz;
-    $("loadPrayerBtn").onclick = loadPrayer;
+    // --- JADWAL SHALAT ---
+    async function loadPrayerTimes() {
+      const [city, country] = el("citySelect").value.split("|");
+      const grid = el("prayerGrid");
+      grid.innerHTML = `<div class="muted">Memuat jadwal shalat ${city}...</div>`;
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=20`);
+        const json = await res.json();
+        const t = json?.data?.timings;
+        if (!t) throw new Error("Data kosong");
+        const items = [
+          ["Subuh", t.Fajr],
+          ["Dzuhur", t.Dhuhr],
+          ["Ashar", t.Asr],
+          ["Maghrib", t.Maghrib],
+          ["Isya", t.Isha]
+        ];
+        grid.innerHTML = items.map(([name, time]) => `
+          <div class="prayer-box">
+            <div class="stat-label">${name}</div>
+            <div class="prayer-time">${time}</div>
+          </div>
+        `).join("");
+      } catch {
+        grid.innerHTML = `<div class="status-err">Gagal memuat jadwal shalat.</div>`;
+      }
+    }
 
+    // --- NAVIGASI & EVENT ---
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["home", "quran", "learn", "quiz", "prayer"].forEach((name) => {
+          el(`tab-${name}`).classList.toggle("hidden", name !== target);
+        });
+        if (target === "quran" && surahs.length === 0) loadSurahList();
+      });
+    });
+
+    el("resumeQuranBtn").addEventListener("click", async () => {
+      document.querySelector('.tab[data-tab="quran"]').click();
+      if (surahs.length === 0) {
+        await loadSurahList();
+      } else {
+        await loadSurah(state.last_surah || 1, state.last_ayah || 1);
+      }
+    });
+
+    el("surahSearchInput").addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const filtered = !q
+        ? surahs
+        : surahs.filter((s) =>
+            String(s.number) === q ||
+            s.englishName.toLowerCase().includes(q) ||
+            s.englishNameTranslation.toLowerCase().includes(q)
+          );
+      populateSurahSelect(filtered);
+    });
+
+    el("surahSelect").addEventListener("change", (e) => {
+      loadSurah(Number(e.target.value), 1);
+    });
+
+    el("playSurahBtn").addEventListener("click", () => {
+      if (!currentSurahVerses.length) return;
+      autoPlayQueue = true;
+      playAyah(currentPlayingAyah || 1);
+    });
+
+    el("stopAudioBtn").addEventListener("click", stopAudio);
+    el("arabicSizeSelect").addEventListener("change", () => renderVerses(currentPlayingAyah));
+    el("showTranslationChk").addEventListener("change", () => renderVerses(currentPlayingAyah));
+
+    el("syncBtn").addEventListener("click", () => syncToCloud(false));
+    el("userCodeInput").addEventListener("change", () => {
+      currentUser = (el("userCodeInput").value || "renaldi").trim().toLowerCase();
+      state = loadLocalState(currentUser);
+      renderStats();
+      renderModules();
+      renderQuiz();
+      syncToCloud(false);
+    });
+
+    el("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      el("themeBtn").textContent = document.body.classList.contains("dark") ? "Mode Terang" : "Mode Gelap";
+    });
+
+    el("loadPrayerBtn").addEventListener("click", loadPrayerTimes);
+
+    // Init
     renderStats();
     renderModules();
-    loadFromCloud();
-    loadPrayer();
+    renderQuiz();
+    loadPrayerTimes();
+    syncToCloud(true);
   </script>
 </body>
 </html>
