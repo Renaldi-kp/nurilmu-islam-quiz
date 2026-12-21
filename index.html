@@ -221,7 +221,7 @@
           <p>Belajar Agama Islam, Ngaji Al-Qur'an & Kuis Interaktif</p>
         </div>
         <div class="controls">
-          <input id="userCodeInput" type="text" value="renaldi" placeholder="Kode pengguna" style="width:140px" />
+          <input id="userCodeInput" type="text" value="" placeholder="Nama / kode kamu..." style="width:170px" />
           <button id="syncBtn" class="btn-primary">Sync Cloud</button>
           <button id="themeBtn">Mode Gelap</button>
         </div>
@@ -348,7 +348,6 @@
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
     const SUPABASE_URL = "https://fxpcopoiqiowbsfchaap.supabase.co";
-    // Ganti dengan Publishable key / anon key lengkap kamu
     const SUPABASE_KEY = "sb_publishable_qQiSUuMBC9x1FpDiNx_BLw_B51_YzWY";
 
     const MODULES = [
@@ -370,7 +369,16 @@
       : createClient(SUPABASE_URL, SUPABASE_KEY);
 
     const STORAGE_PREFIX = "nurilmu_state_v2_";
-    let currentUser = "renaldi";
+
+    function getOrCreateGuestCode() {
+      const saved = localStorage.getItem("nurilmu_guest_code");
+      if (saved) return saved;
+      const generated = "tamu_" + Math.random().toString(36).slice(2, 8);
+      localStorage.setItem("nurilmu_guest_code", generated);
+      return generated;
+    }
+
+    let currentUser = localStorage.getItem("nurilmu_custom_code") || getOrCreateGuestCode();
     let state = loadLocalState(currentUser);
     let surahs = [];
     let currentSurahVerses = [];
@@ -462,7 +470,9 @@
           saveLocalState();
           renderStats();
           renderModules();
-          await syncToCloud(true);
+          if (localStorage.getItem("nurilmu_custom_code")) {
+            await syncToCloud(true);
+          }
         });
         box.appendChild(div);
       });
@@ -528,8 +538,10 @@
           renderStats();
           el("quizScoreBadge").textContent = `Skor sesi: ${quizScore}`;
           el("nextQuizBtn").disabled = false;
-          await recordQuizHistory(item.cat, idx === item.ans ? 1 : 0);
-          await syncToCloud(true);
+          if (localStorage.getItem("nurilmu_custom_code")) {
+            await recordQuizHistory(item.cat, idx === item.ans ? 1 : 0);
+            await syncToCloud(true);
+          }
         });
         optsBox.appendChild(btn);
       });
@@ -555,8 +567,11 @@
     }
 
     async function syncToCloud(silent = false) {
-      currentUser = (el("userCodeInput").value || "renaldi").trim().toLowerCase();
-      el("userCodeInput").value = currentUser;
+      const rawInput = (el("userCodeInput").value || "").trim().toLowerCase();
+      currentUser = rawInput || getOrCreateGuestCode();
+      if (rawInput) {
+        localStorage.setItem("nurilmu_custom_code", currentUser);
+      }
       saveLocalState();
 
       if (!supabase) {
@@ -567,7 +582,6 @@
       if (!silent) setStatus("Menyinkronkan ke Supabase...", "normal");
 
       try {
-        // Coba tarik data remote dulu jika lokal masih kosong
         const { data: existing, error: selErr } = await supabase
           .from("user_progress")
           .select("*")
@@ -843,12 +857,16 @@
 
     el("syncBtn").addEventListener("click", () => syncToCloud(false));
     el("userCodeInput").addEventListener("change", () => {
-      currentUser = (el("userCodeInput").value || "renaldi").trim().toLowerCase();
+      const rawInput = (el("userCodeInput").value || "").trim().toLowerCase();
+      currentUser = rawInput || getOrCreateGuestCode();
+      if (rawInput) {
+        localStorage.setItem("nurilmu_custom_code", currentUser);
+      }
       state = loadLocalState(currentUser);
       renderStats();
       renderModules();
       renderQuiz();
-      syncToCloud(false);
+      if (rawInput) syncToCloud(false);
     });
 
     el("themeBtn").addEventListener("click", () => {
@@ -859,11 +877,17 @@
     el("loadPrayerBtn").addEventListener("click", loadPrayerTimes);
 
     // Init
+    const savedCustomCode = localStorage.getItem("nurilmu_custom_code") || "";
+    el("userCodeInput").value = savedCustomCode;
     renderStats();
     renderModules();
     renderQuiz();
     loadPrayerTimes();
-    syncToCloud(true);
+    if (savedCustomCode) {
+      syncToCloud(true);
+    } else {
+      setStatus("Mode tamu aktif — isi nama/kode lalu klik Sync Cloud untuk simpan lintas perangkat.", "normal");
+    }
   </script>
 </body>
 </html>
